@@ -24,21 +24,33 @@ const ways = [
 ];
 ---
 <Base>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Open source · self-hosted · AGPL-3.0</p>
-        <h1>Maintenance management <em>you run yourself.</em></h1>
-        <p class="lede">FixFlow is a free CMMS: work orders, preventive maintenance, assets, parts, sensors and reports, in a web app that also works on a phone. It runs on your server and your data stays there.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/install/">Install FixFlow</a>
-          <a class="btn btn-ghost" href="/features/">See what it does</a>
-        </div>
-        <ul class="hero-facts">
-          <li>One script installs it on a fresh Linux server</li>
-          <li>Every feature is in the open code</li>
-          <li>A new release the first Tuesday of each month</li>
-        </ul>
+  <section class="home-hero">
+    <div class="home-hero-text">
+      <span class="bar" aria-hidden="true"></span>
+      <h1>When a machine stops, everyone knows what happens next.</h1>
+      <p class="lede">FixFlow is a free, open-source maintenance system (CMMS). Report a fault, assign it, do the work on a phone and check it, all on your own server.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/install/">Install FixFlow</a>
+        <a class="btn btn-ghost" href="/features/">See what it does</a>
+      </div>
+    </div>
+    <Photo class="home-hero-photo" slug="home-team" ratio="auto" size="1500 × 1000" eager title="a team at a machine" alt="Three maintenance staff at a machine, one holding a tablet, looking at its control panel together"
+      brief="Two or three people in work clothes talking over a machine or a screen. Candid, not posed." />
+  </section>
+
+  <div class="facts">
+    <ul class="wrap">
+      <li>One script installs it on a fresh Linux server</li>
+      <li>Every feature is in the open code (AGPL-3.0)</li>
+      <li>A new release the first Tuesday of each month</li>
+    </ul>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Here is what happens next</h2>
+        <p class="lede">One fault, from the report on the floor to a checked repair. Work orders, preventive maintenance, assets, parts, sensors and reports all feed the same history, and your data stays on your server.</p>
       </div>
 
       <figure class="wo" style="margin:0">
@@ -140,8 +152,6 @@ sudo sh install.sh --domain fixflow.example.com --email you@example.com</Code>
       <div>
         <h2>Kept going by the people who use it</h2>
         <p class="lede" style="margin-top:16px">New versions come out on the first Tuesday of every month, with what you have to do before upgrading written first. Ask questions, show what you built, or pick up a small issue.</p>
-        <Photo class="photo-side" slug="home-team" ratio="3 / 2" size="1500 × 1000" title="a team at a workbench" alt="Three maintenance staff at a machine, one holding a tablet, looking at its control panel together"
-          brief="Two or three people in work clothes talking over a machine or a screen. Candid, not posed." />
       </div>
       <div class="grid">
         <article class="card link"><h3><a href={links.discussions} rel="noopener">Ask in Discussions</a></h3><p>Questions, ideas, and what other companies do.</p></article>
