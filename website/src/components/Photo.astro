@@ -4,13 +4,13 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-interface Props { slug: string; title: string; brief: string; alt: string; ratio?: string; size?: string; class?: string; }
-const { slug, title, brief, alt, ratio = '4 / 3', size = '1600 × 1200', class: extra = '' } = Astro.props;
+interface Props { slug: string; title: string; brief: string; alt: string; ratio?: string; size?: string; class?: string; eager?: boolean; }
+const { slug, title, brief, alt, ratio = '4 / 3', size = '1600 × 1200', class: extra = '', eager = false } = Astro.props;
 const ext = ['jpg', 'jpeg', 'webp', 'png'].find((e) => existsSync(join(process.cwd(), 'public', 'photos', `${slug}.${e}`)));
 ---
 {ext ? (
   <figure class={`photo ${extra}`} style={`aspect-ratio:${ratio}`}>
-    <img src={`/photos/${slug}.${ext}`} alt={alt} loading="lazy" decoding="async" />
+    <img src={`/photos/${slug}.${ext}`} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   </figure>
 ) : (
   <figure class={`photo ph ${extra}`} style={`aspect-ratio:${ratio}`} aria-hidden="true">
